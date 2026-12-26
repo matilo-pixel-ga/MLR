@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           printf '%s\n' \
-            '3f01ca279467b60704010f7b960ed656607d2ee68b5bb25d027181a5ca693eb9  Libro-Rojo-35.zip' \
+            'b57c22711883d461e1583f2f3a743c6c2074d7570fe3c21a74b41974d416706d  Libro-Rojo-35.zip' \
             'e2867e0750c1a023d04a6f84fc2f5526d2439d01a9776c22572dc52f4bf79500  Folio-Type-35.zip' | shasum -a 256 -c -
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
