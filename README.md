@@ -1,18 +1,24 @@
-# Libro Rojo · iOS 1.8.1 · build 35
+# Libro Rojo · iOS 1.9 · build 36
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
 
-## Build 35 · Reanudar la lectura
+## Build 36 · Biblioteca a pantalla completa
+
+Desliza entre Normas, Marco Común y Derogadas. Pulsa + para abrir el formulario sobre la biblioteca. El libro seleccionado aparece por defecto. Si hay un borrador minimizado, se reanuda. En Nueva entrada puedes cambiar de libro. En Derogadas, elige el origen para registrar una norma o regla histórica. Para derogar una entrada vigente, pulsa Derogar, elige el origen y la entrada, completa el motivo y confirma.
+
+Derogadas reúne ambos tipos de registro por fecha de derogación descendente. Las reglas conservan sus referencias y numeración al derogarlas. Las copias antiguas sin datos de derogación en Marco Común siguen siendo compatibles. En + → Registros se encuentran los contadores, las listas y la edición. Para importar y exportar JSON o acceder a Mi Central usa el menú de otra pestaña.
+
+## Reanudar la lectura
 
 El lector carga el módulo PDF junto con el resto del código al iniciar. Se ejecuta dentro de la página para evitar que WebKit solicite otra copia después del bloqueo de pantalla. Al volver, la app comprueba el servidor de recursos locales. Conserva el libro abierto y vuelve a dibujar las páginas que faltan. Si WebKit termina el proceso, intenta abrir el mismo tomo desde la última posición guardada. El formato de los datos no cambia.
 
 En el iPhone, abre una norma de varias páginas, pasa a la segunda, bloquea y desbloquea la pantalla y cambia de página. Repite con Marco Común. Comprueba también el cierre y la reapertura del libro en vertical.
 
-## Normas · build 34
+## Lector
 
 Toca la portada roja para abrir Normas. Desliza el estante o toca el lomo azul y luego la portada para leer Marco Común. Toca el centro de la página para volver a mostrar los controles. En la esquina superior, el menú de tres puntos abre Configuración de Folio. Los ajustes originales de Folio están en inglés. Las opciones de luz, encuadernación y tipografía se encuentran también en las barras del lector.
 
-Total, Vigentes y Derogadas abren listas nativas filtrables. Toca una norma para consultar sus correspondencias, modificarla o derogarla. El botón + inferior crea una norma. El acceso inferior Marco Común abre la edición de reglas. Los libros se componen localmente al cambiar el contenido. Cada norma vigente empieza en una página nueva, en orden de publicación descendente. Sin registros se muestra una página informativa. Las opciones de estilo conservan los saltos de página obligatorios.
+Los libros se componen localmente al cambiar el contenido. Cada norma vigente empieza en una página nueva, en orden de publicación descendente. Sin registros se muestra una página informativa. Las opciones de estilo conservan los saltos de página obligatorios.
 
 La copia JSON de Libro Rojo contiene las normas y reglas originales. Las anotaciones y los ajustes de Folio usan el almacenamiento de WebKit en el dispositivo. La copia ZIP de Folio es independiente y contiene texto y PDF privados. Al restaurar solo se combinan las marcas de los tomos con el mismo contenido. Para evitar que las notas se atribuyan a otra norma, las páginas se relacionan por identificador y posición dentro de cada norma. Al editar un texto, las marcas manuscritas pueden desplazarse. Al eliminar una página o derogar una norma, sus marcas salen de la edición activa. Exporta la copia Folio si deseas conservar la edición anterior.
 
@@ -37,8 +43,8 @@ Después de compilar, verifica en modo avión las dos portadas, cambios de orien
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-35.zip y Folio-Type-35.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el flujo incluido en esta entrega. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-35.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-36.zip y Folio-Type-36.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el flujo incluido en esta entrega. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-36.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
