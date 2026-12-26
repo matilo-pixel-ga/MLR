@@ -1,10 +1,12 @@
-# Libro Rojo · iOS 1.8 · build 34
+# Libro Rojo · iOS 1.8.1 · build 35
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
 
-## Archivo fuente completo
+## Build 35 · Reanudar la lectura
 
-El ZIP de build 34 está dividido en dos partes por el límite de carga de GitHub. Para reconstruirlo sin alterar ningún archivo: `cat Libro-Rojo-34.zip.part-00 Libro-Rojo-34.zip.part-01 > Libro-Rojo-34.zip`. El SHA-256 del ZIP completo es `9690ba8e784f7d3b4076687777fdee001409d2a6e88372a6b1fb67ac22bdca07`. Incluye todos los recursos originales y los avisos de licencia.
+El lector carga el módulo PDF junto con el resto del código al iniciar. Se ejecuta dentro de la página para evitar que WebKit solicite otra copia después del bloqueo de pantalla. Al volver, la app comprueba el servidor de recursos locales. Conserva el libro abierto y vuelve a dibujar las páginas que faltan. Si WebKit termina el proceso, intenta abrir el mismo tomo desde la última posición guardada. El formato de los datos no cambia.
+
+En el iPhone, abre una norma de varias páginas, pasa a la segunda, bloquea y desbloquea la pantalla y cambia de página. Repite con Marco Común. Comprueba también el cierre y la reapertura del libro en vertical.
 
 ## Normas · build 34
 
@@ -35,8 +37,8 @@ Después de compilar, verifica en modo avión las dos portadas, cambios de orien
 
 ## Exportar una IPA sin firmar
 
-1. Descomprime el ZIP y sube LibroRojo, LibroRojo.xcodeproj, Tests y .github/workflows/build-ipa.yml a la raíz del repositorio. Reemplaza los archivos anteriores. Si la carpeta .github está oculta, crea el archivo de flujo en esa ruta con el contenido de workflow-para-github.txt.
-2. Si prefieres subir el ZIP entero, conserva el nombre Libro-Rojo-34.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
+1. Sube Libro-Rojo-35.zip y Folio-Type-35.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el flujo incluido en esta entrega. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-35.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
