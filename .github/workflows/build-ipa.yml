@@ -5,7 +5,8 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'Libro-Rojo-34.zip.part-*'
+      - 'Libro-Rojo-35.zip'
+      - 'Folio-Type-35.zip'
       - '.github/workflows/build-ipa.yml'
 
 permissions:
@@ -21,14 +22,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/Libro-Rojo-34.zip"
-          cat "$GITHUB_WORKSPACE/Libro-Rojo-34.zip.part-00" "$GITHUB_WORKSPACE/Libro-Rojo-34.zip.part-01" > "$archive"
+          cd "$GITHUB_WORKSPACE"
+          printf '%s\n' \
+            '3f01ca279467b60704010f7b960ed656607d2ee68b5bb25d027181a5ca693eb9  Libro-Rojo-35.zip' \
+            'e2867e0750c1a023d04a6f84fc2f5526d2439d01a9776c22572dc52f4bf79500  Folio-Type-35.zip' | shasum -a 256 -c -
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
-          echo "9690ba8e784f7d3b4076687777fdee001409d2a6e88372a6b1fb67ac22bdca07  $archive" | shasum -a 256 -c -
-          ditto -x -k "$archive" "$project_root"
+          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-35.zip" "$project_root"
+          ditto -x -k "$GITHUB_WORKSPACE/Folio-Type-35.zip" "$project_root"
           test -f "$project_root/LibroRojo.xcodeproj/project.pbxproj"
-          grep -q 'CURRENT_PROJECT_VERSION = 34;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
+          grep -q 'CURRENT_PROJECT_VERSION = 35;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
           printf 'LIBRO_PROJECT_ROOT=%s\n' "$project_root" >> "$GITHUB_ENV"
       - name: Validar modelos y migración
         run: bash "$LIBRO_PROJECT_ROOT/Tests/run.sh"
@@ -54,6 +57,8 @@ jobs:
           test -f "$app/Folio/js/type/libro.js"
           test -f "$app/Folio/vendor/pdfjs/pdf.worker.min.mjs"
           test -f "$app/Folio/LICENSE"
+          test -f "$app/Folio/assets/type/garamond-r.bin"
+          test -f "$app/Folio/assets/type/hyph-es.txt"
           mkdir -p "$RUNNER_TEMP/ipa/Payload" "$GITHUB_WORKSPACE/artifacts"
           ditto "$app" "$RUNNER_TEMP/ipa/Payload/LibroRojo.app"
           (
