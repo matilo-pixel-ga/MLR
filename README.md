@@ -1,12 +1,14 @@
-# Libro Rojo · iOS 1.9 · build 36
+# Libro Rojo · iOS 2.0 · build 37
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
 
-## Build 36 · Biblioteca a pantalla completa
+## Build 37 · Una biblioteca de once libros
 
-Desliza entre Normas, Marco Común y Derogadas. Pulsa + para abrir el formulario sobre la biblioteca. El libro seleccionado aparece por defecto. Si hay un borrador minimizado, se reanuda. En Nueva entrada puedes cambiar de libro. En Derogadas, elige el origen para registrar una norma o regla histórica. Para derogar una entrada vigente, pulsa Derogar, elige el origen y la entrada, completa el motivo y confirma.
+El estante de Folio sustituye las pestañas. Desliza entre las portadas o usa el índice. El botón situado junto al + abre la primera página de la entrada más reciente del libro seleccionado. Dentro del lector, toca el centro de la página para ver la barra.
 
-Derogadas reúne ambos tipos de registro por fecha de derogación descendente. Las reglas conservan sus referencias y numeración al derogarlas. Las copias antiguas sin datos de derogación en Marco Común siguen siendo compatibles. En + → Registros se encuentran los contadores, las listas y la edición. Para importar y exportar JSON o acceder a Mi Central usa el menú de otra pestaña.
+El + muestra primero las opciones del libro seleccionado. Desde ese menú puedes crear registros en cualquier libro, derogar normas y reglas, consultar las listas de edición, gestionar la Junta Militar, acceder a pendientes, proyectos y espacios, importar o exportar JSON y abrir Mi Central. Las gestiones se presentan en hojas nativas sobre la biblioteca. Los borradores de normas minimizados se reanudan al volver al formulario.
+
+Normas, Periódico, Línea temporal, Rituales, Objetos sagrados, Gobiernos, Datos importantes, Gobierno militar y Economía se leen en orden cronológico ascendente. Marco Común mantiene la numeración de creación. Derogadas reúne normas y reglas en orden de derogación. Las entradas antiguas sin fecha se colocan al principio. Para las ediciones de Periódico escribe el titular en la primera línea y la noticia en las siguientes. En Gobiernos se cuentan los días del mandato incluyendo el de inicio. Gobierno militar reúne mociones, votos y entradas. Economía incluye movimientos, verificaciones, cotizaciones, avances, pendientes y Wishlist.
 
 ## Reanudar la lectura
 
@@ -18,7 +20,7 @@ En el iPhone, abre una norma de varias páginas, pasa a la segunda, bloquea y de
 
 Toca la portada roja para abrir Normas. Desliza el estante o toca el lomo azul y luego la portada para leer Marco Común. Toca el centro de la página para volver a mostrar los controles. En la esquina superior, el menú de tres puntos abre Configuración de Folio. Los ajustes originales de Folio están en inglés. Las opciones de luz, encuadernación y tipografía se encuentran también en las barras del lector.
 
-Los libros se componen localmente al cambiar el contenido. Cada norma vigente empieza en una página nueva, en orden de publicación descendente. Sin registros se muestra una página informativa. Las opciones de estilo conservan los saltos de página obligatorios.
+Los libros se componen localmente al cambiar el contenido. Cada norma vigente empieza en una página nueva, en orden de publicación ascendente. Sin registros se muestra una página informativa. Las opciones de estilo conservan los saltos de página obligatorios.
 
 La copia JSON de Libro Rojo contiene las normas y reglas originales. Las anotaciones y los ajustes de Folio usan el almacenamiento de WebKit en el dispositivo. La copia ZIP de Folio es independiente y contiene texto y PDF privados. Al restaurar solo se combinan las marcas de los tomos con el mismo contenido. Para evitar que las notas se atribuyan a otra norma, las páginas se relacionan por identificador y posición dentro de cada norma. Al editar un texto, las marcas manuscritas pueden desplazarse. Al eliminar una página o derogar una norma, sus marcas salen de la edición activa. Exporta la copia Folio si deseas conservar la edición anterior.
 
@@ -30,12 +32,12 @@ Folio © 2026 proclus381, https://github.com/proclus381/folio, revisión 1a4b5ab
 
 ## Comprobación en iPhone
 
-Después de compilar, verifica en modo avión las dos portadas, cambios de orientación y gestos. Prueba una ley corta, otra larga y una tercera corta. Deroga la segunda y verifica que Total la conserva, Vigentes la excluye y Derogadas la muestra. Cierra y abre la app y comprueba los ajustes. La prueba automática de Swift se ejecuta con bash Tests/run.sh. Las pruebas del lector en navegador usan datos de ejemplo y no sustituyen la prueba de WebKit en un dispositivo.
+Después de compilar, verifica en modo avión las once portadas, cambios de orientación y gestos. Prueba una ley corta, otra larga y una tercera corta. Deroga la segunda y verifica que Total la conserva, Vigentes la excluye y Derogadas la muestra. Cierra y abre la app y comprueba los ajustes. La prueba automática de Swift se ejecuta con bash Tests/run.sh. Las pruebas del lector en navegador usan datos de ejemplo y no sustituyen la prueba de WebKit en un dispositivo.
 
 ## Novedades del build 33
 
 - En Militar → Comando, el primer miembro de la Junta Militar es el Jefe Supremo. El borrado se recuerda por identificador. Una lista vacía en una copia válida se respeta al iniciar. Si una versión anterior ya guardó miembros restaurados, hay que borrarlos una última vez.
-- La línea temporal incluye Periódico y ordena de más reciente a más antiguo por instante. Las horas se muestran en Lima. Las fechas sin hora quedan al final de su día, sin inventar una hora visible.
+- La lista de edición de la línea temporal presenta primero los hechos recientes. El libro comienza por los más antiguos. Las horas se muestran en Lima. Las fechas sin hora quedan al final de su día, sin inventar una hora visible.
 - En Información, mantén pulsada una tarjeta y arrástrala sobre otra. El borde dorado indica el destino. El orden se guarda en el libro y se incluye en la exportación JSON.
 - Objetos sagrados permite registrar ubicación, motivo, origen y cuidados. En Datos importantes escribe un nombre y un valor, por ejemplo «Talla de short» y «XL». En Rituales personales usa una línea por ítem o paso. Las marcas de progreso duran mientras tienes abierto el ritual. Puedes reiniciar cada lista.
 - Las fichas personales pertenecen al libro y siguen su configuración de sincronización. Las copias JSON también contienen estos datos.
@@ -43,8 +45,8 @@ Después de compilar, verifica en modo avión las dos portadas, cambios de orien
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-36.zip y Folio-Type-36.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el flujo incluido en esta entrega. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-36.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-37.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-37.yml. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-37.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
