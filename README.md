@@ -1,6 +1,12 @@
-# Libro Rojo · iOS 2.0 · build 37
+# Libro Rojo · iOS 2.0 · build 38
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Build 38 · Ediciones individuales
+
+Los once libros tienen estilos de página independientes. La línea temporal, el libro contable, las curiosidades y el marco común agrupan entradas breves. Las ilustraciones son motivos decorativos. Las anotaciones a mano pueden cambiar de posición al redistribuir el texto. El archivo de fuentes sigue siendo Folio-Type-37.zip.
+
+Cada movimiento muestra los saldos históricos de banco y efectivo y el total después del asiento. Los depósitos transfieren efectivo al banco. El saldo inicial bancario se deduce del saldo vigente y los movimientos registrados. Las verificaciones y listas no alteran ese cálculo.
 
 ## Build 37 · Una biblioteca de once libros
 
@@ -45,8 +51,8 @@ Después de compilar, verifica en modo avión las once portadas, cambios de orie
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-37.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-37.yml. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-37.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-38.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-38.yml. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-38.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
