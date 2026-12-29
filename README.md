@@ -1,14 +1,24 @@
-# Libro Rojo · iOS 2.0 · build 44
+> Compilación pública: los registros personales y las fuentes de uso personal se excluyen del repositorio y artefactos públicos. Las pruebas de migración utilizan registros sintéticos. La edición privada conserva los recursos originales.
+
+# Libro Rojo · iOS 2.0 · build 46
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
 
+## Build 46 · Historial de celulares
+
+Esta edición privada incorpora 38 etapas de uso de uno a tres equipos, en el orden de las capturas. El campo Periodo reproduce el intervalo indicado. La carga inicial se ejecuta también al actualizar desde la build 45. El formulario permite cambiar los modelos, la memoria, el periodo, la descripción y la foto.
+
+## Build 45 · Lectura de una página
+
+Un toque muestra u oculta las herramientas. Desliza horizontalmente para pasar una página. Los gestos con varios dedos se descartan. Selecciona una herramienta para dibujar y vuelve a tocarla para regresar a la lectura. Historial de celulares también muestra registros de espacios anteriores llamados Celulares, Historial de teléfonos e Historial de celulares. Esta edición contiene datos privados.
+
 ## Build 44 · Composición de párrafos
 
-Los 19 libros justifican el cuerpo del texto con separación silábica en español. Se conservan los saltos manuales y la última línea queda libre. Los guiones de composición solo aparecen en la lectura. La edición personal conserva los registros de la build 43; el paquete público no contiene registros personales.
+Los 19 libros justifican el cuerpo del texto con separación silábica en español. Se conservan los saltos manuales y la última línea queda libre. Los guiones de composición solo aparecen en la lectura. Esta edición privada conserva los registros de la build 43.
 
 ## Build 43 · Edición privada
 
-La edición pública utiliza un marcador vacío; las pruebas de migración usan 21 registros ficticios independientes. Solo la IPA personal contiene los registros originales. No publiques las copias privadas.
+El ZIP, la aplicación compilada y sus copias contienen datos personales. Mantén el proyecto y los artefactos en privado. Al arrancar se integran una sola vez 21 registros de Foto.pdf. Los textos sin fecha se presentan en el orden del documento. Las dos páginas manuscritas se conservan como fotografías. Puedes editar sus títulos o reemplazar las fotos. Los registros forman parte del archivo habitual de Libro Rojo y de su sincronización si has vinculado Mi Central.
 
 ## Build 42 · Diecinueve libros
 
@@ -18,7 +28,7 @@ Gestión y registros abre la lista del libro seleccionado y permite buscar y edi
 
 Las seis nuevas colecciones usan el archivo de registros existente. Auguri permite autor y dedicatoria. Ya es hora acepta una foto sola, una página fotográfica seguida de texto o una imagen integrada. Biblia numera por líneas o párrafos desde el número elegido, o deja el texto libre. Folder de ocurrencias agrupa asientos cronológicos. Escuela Militar enumera lecciones en números romanos. Historial de celulares intercala fichas con modelo, marca, periodo, foto y descripción.
 
-En la edición pública Allison Script, Tomatoes, Edwardian y Notera usan Caveat (OFL) con los mismos nombres de recurso. La edición privada conserva las tipografías personales. Para probar la composición usa python3 Tests/preview42.py después de extraer los dos ZIP.
+La tipografía Allison Script se incluye para uso personal en Economía y el cuerpo del Marco común. Se conserva su licencia en assets/edition. Tests/allison42.py convierte el OTF desde el ZIP original. Para probar la composición usa python3 Tests/preview42.py con Node, Python y PyMuPDF tras extraer ambos ZIP. La variable PHOTO admite una ruta JPEG para comprobar las páginas con imagen.
 
 ## Build 41 · Trece libros
 
@@ -32,7 +42,7 @@ Economía oculta los decimales finales innecesarios, el efectivo en cero y la nu
 
 Normas recupera el filete superior y los espacios. Marco común usa Tomatoes. El Periódico pasa a una columna en blanco y negro. Rituales va en negrita. Objetos sagrados mantiene el marco sin emblemas en las esquinas. En Gobiernos, el formulario guarda por separado el nombre y el cargo, conserva las firmas anteriores y compone la credencial en Edwardian. Datos importantes se lee de arriba abajo en cada columna. Economía usa Notera con cifras Caveat y resaltador translúcido. Las cotizaciones continúan en Línea temporal.
 
-Las fuentes personales no forman parte de esta edición pública. Para generar muestras con Node y PyMuPDF ejecuta python3 Tests/preview40.py en la raíz del proyecto después de extraer los dos paquetes.
+Paquete de uso personal. Mantén en privado las fuentes adjuntas y revisa sus licencias antes de distribuir la app. Tests/fonts40.py reconstruye los tres recursos desde los ZIP originales. Para generar muestras con Node y PyMuPDF ejecuta python3 Tests/preview40.py en la raíz del proyecto después de extraer los dos paquetes.
 
 ## Build 39 · Lectura y edición
 
@@ -95,8 +105,8 @@ Después de compilar, verifica en modo avión las once portadas, cambios de orie
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-44.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-44.yml. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-44.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-46.zip y Folio-Type-37.zip juntos a la raíz del repositorio privado, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-46.yml. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-46.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
