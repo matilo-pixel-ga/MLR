@@ -5,7 +5,7 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'Libro-Rojo-39.zip'
+      - 'Libro-Rojo-40.zip'
       - 'Folio-Type-37.zip'
       - '.github/workflows/build-ipa.yml'
 
@@ -24,14 +24,14 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           printf '%s\n' \
-            'c123e5378ed705f8109b2f14ab6e611eb37b97793829b49fabe7c50c6f0ec1a9  Libro-Rojo-39.zip' \
+            'abaec5059aa30609d46371e020bfa023291b0727c0ff30d869e7d82fd2939fc3  Libro-Rojo-40.zip' \
             'fb2cbbe71d2562e3a9bc843b3d39881bdb34fabd1630044190eafe052d9c69f5  Folio-Type-37.zip' | shasum -a 256 -c -
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
-          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-39.zip" "$project_root"
+          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-40.zip" "$project_root"
           ditto -x -k "$GITHUB_WORKSPACE/Folio-Type-37.zip" "$project_root"
           test -f "$project_root/LibroRojo.xcodeproj/project.pbxproj"
-          grep -q 'CURRENT_PROJECT_VERSION = 39;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
+          grep -q 'CURRENT_PROJECT_VERSION = 40;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
           printf 'LIBRO_PROJECT_ROOT=%s\n' "$project_root" >> "$GITHUB_ENV"
       - name: Validar modelos y migración
         run: bash "$LIBRO_PROJECT_ROOT/Tests/run.sh"
@@ -59,7 +59,8 @@ jobs:
           test -f "$app/Folio/js/type/flow.js"
           test -f "$app/Folio/js/commands.js"
           test -f "$app/Folio/js/signatures.js"
-          test -f "$app/Folio/assets/edition/pen.bin"
+          for font in tomatoes edwardian notera pen; do test -s "$app/Folio/assets/edition/$font.bin"; done
+          for font in tomatoes edwardian notera; do cmp "$app/Folio/assets/edition/$font.bin" "$app/Folio/assets/edition/pen.bin"; done
           test -f "$app/Folio/vendor/pdfjs/pdf.worker.min.mjs"
           test -f "$app/Folio/LICENSE"
           test -f "$app/Folio/assets/type/garamond-r.bin"
