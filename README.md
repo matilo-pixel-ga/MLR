@@ -1,12 +1,20 @@
-# Libro Rojo · iOS 2.0 · build 40
+# Libro Rojo · iOS 2.0 · build 41
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Build 41 · Trece libros
+
+Se integró la rama main de Folio del 28 de diciembre de 2026 mediante una combinación de tres vías con la base 1a4b5ab. Se conservaron los cambios de MLR en el lector, el almacenamiento, la composición, la barra y los formularios. Los recursos de Folio-Type-37 siguen iguales.
+
+Cada apertura desde la portada muestra el comienzo del último registro. El índice y las búsquedas permiten ir a un destino explícito. Peso eduardino agrupa cinco cotizaciones por hoja y usa una escala común. El gráfico conecta observaciones consecutivas a intervalos iguales. Las fechas y las notas aparecen debajo. La línea temporal sigue mostrando las cotizaciones. En Vetos se recupera el formulario con foto, alcance, estado y levantamiento para vetos parciales o indefinidos. Cuarteles vuelve a Gobierno militar y alimenta las sugerencias de autoría.
+
+Economía oculta los decimales finales innecesarios, el efectivo en cero y la numeración. La fuente Notera recibida es idéntica a la anterior. Se conservan las cifras de Caveat. Las muestras de Tests/Preview usan datos ficticios. Para reproducirlas desde la raíz usa python3 Tests/preview41.py con Node y PyMuPDF.
 
 ## Build 40 · Ediciones y credenciales
 
 Normas recupera el filete superior y los espacios. Marco común usa Tomatoes. El Periódico pasa a una columna en blanco y negro. Rituales va en negrita. Objetos sagrados mantiene el marco sin emblemas en las esquinas. En Gobiernos, el formulario guarda por separado el nombre y el cargo, conserva las firmas anteriores y compone la credencial en Edwardian. Datos importantes se lee de arriba abajo en cada columna. Economía usa Notera con cifras Caveat y resaltador translúcido. Las cotizaciones continúan en Línea temporal.
 
-**Versión pública:** las tres fuentes de uso personal (Tomatoes, Edwardian y Notera) no se distribuyen aquí. Los recursos de esos nombres contienen Caveat (SIL OFL) como alternativa para compilación pública. El PDF de muestra con fuentes personales también se omite. La edición privada de uso personal puede incorporar los archivos originales aportados por su usuario, sujetos a sus licencias. Tests/fonts40.py reconstruye los tres recursos desde los ZIP originales. Para generar muestras con Node y PyMuPDF ejecuta python3 Tests/preview40.py en la raíz del proyecto después de extraer los dos paquetes.
+Edición pública: Tomatoes, Edwardian y Notera son sustituidos por Caveat (OFL); los archivos personales y su PDF de muestra no se distribuyen. Las fuentes personales no forman parte de este paquete público. Para generar muestras con Node y PyMuPDF ejecuta python3 Tests/preview40.py en la raíz del proyecto después de extraer los dos paquetes.
 
 ## Build 39 · Lectura y edición
 
@@ -52,7 +60,7 @@ El lector usa WKWebView y un origen local 127.0.0.1 para cargar los módulos y r
 
 ## Integración de Folio
 
-Folio © 2026 proclus381, https://github.com/proclus381/folio, revisión 1a4b5ab22fdd4788951b8c64538ca834d533693c. Se incluyen el código fuente del lector, sus dependencias y los avisos y términos originales en LibroRojo/Folio/COPYRIGHT y LICENSE (GPLv3). Cambios del 26 de diciembre de 2026 en index.html, js/main.js, js/library.js, js/type/worker.js y js/type/compose.js. Se añadieron js/libro.js y js/type/libro.js para la integración y la composición por norma. Conserva las licencias de las fuentes y bibliotecas incluidas. Se pueden consultar en las carpetas fonts, assets/type y vendor.
+Folio © 2026 proclus381, https://github.com/proclus381/folio, revisión d973579d2fd72b6234d0f2ff2da7f64c4da2af53. Se incluyen el código fuente del lector, sus dependencias y los avisos y términos originales en LibroRojo/Folio/COPYRIGHT y LICENSE (GPLv3). Cambios del 26 de diciembre de 2026 en index.html, js/main.js, js/library.js, js/type/worker.js y js/type/compose.js. Se añadieron js/libro.js y js/type/libro.js para la integración y la composición por norma. Conserva las licencias de las fuentes y bibliotecas incluidas. Se pueden consultar en las carpetas fonts, assets/type y vendor.
 
 ## Comprobación en iPhone
 
@@ -69,8 +77,8 @@ Después de compilar, verifica en modo avión las once portadas, cambios de orie
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-40.zip y Folio-Type-37.zip juntos a la raíz del repositorio privado, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-40.yml. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-40.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-41.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-41.yml. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-41.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
