@@ -5,7 +5,7 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'Libro-Rojo-46.zip'
+      - 'Libro-Rojo-47.zip'
       - 'Folio-Type-37.zip'
       - '.github/workflows/build-ipa.yml'
 
@@ -24,14 +24,14 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           printf '%s\n' \
-            'cda5fe2f298bf014a1ce2b7436701c59df40a5249dd7a3ad3ac08527c13dccd0  Libro-Rojo-46.zip' \
+            '9ad6bdde8142821524bc28aecf0cdc450acf3d8758b8e3db80d3736a8e618019  Libro-Rojo-47.zip' \
             'fb2cbbe71d2562e3a9bc843b3d39881bdb34fabd1630044190eafe052d9c69f5  Folio-Type-37.zip' | shasum -a 256 -c -
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
-          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-46.zip" "$project_root"
+          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-47.zip" "$project_root"
           ditto -x -k "$GITHUB_WORKSPACE/Folio-Type-37.zip" "$project_root"
           test -f "$project_root/LibroRojo.xcodeproj/project.pbxproj"
-          grep -q 'CURRENT_PROJECT_VERSION = 46;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
+          grep -q 'CURRENT_PROJECT_VERSION = 47;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
           printf 'LIBRO_PROJECT_ROOT=%s\n' "$project_root" >> "$GITHUB_ENV"
       - name: Validar modelos y migración
         run: |
