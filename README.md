@@ -1,6 +1,18 @@
-# Libro Rojo · iOS 2.0 · build 38
+# Libro Rojo · iOS 2.0 · build 39
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Build 39 · Lectura y edición
+
+El botón de la izquierda lleva a la última página. El botón + abre el formulario del libro seleccionado. En Gobierno militar crea una entrada. Las mociones siguen en el menú de gestión. En Economía usa + para un ingreso, − para un egreso y ✓ para validar el saldo bancario. Los depósitos de efectivo se muestran en azul para distinguirlos de los ingresos.
+
+Con el libro abierto, pulsa los tres puntos y elige Editar registro. Si la vista incluye varios registros, elige uno de la lista. En la línea temporal se edita la fuente del acontecimiento. Se mantienen las restricciones de los movimientos de efectivo ya depositados.
+
+En Gobiernos escribe un firmante por línea y firma sobre la raya con la pluma de Folio. Los trazos son locales al lector de ese dispositivo y no se incluyen en la copia JSON. La posición se conserva por registro y nombre del firmante. Revisa las firmas si eliminas o renombras firmantes. Las anotaciones antiguas de la build 38 pueden desplazarse al cambiar de formato.
+
+Las fotos son opcionales y se guardan en el registro. El periódico convierte su foto a blanco y negro. El texto de una ficha antigua de Datos importantes reúne su valor, campos y notas cuando se edita. Se conserva el adjunto anterior. Las tipografías adicionales, con sus licencias OFL, se incluyen dentro de Folio/assets/edition.
+
+Las instrucciones de las versiones anteriores describen su funcionamiento en ese momento.
 
 ## Build 38 · Ediciones individuales
 
@@ -51,8 +63,8 @@ Después de compilar, verifica en modo avión las once portadas, cambios de orie
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-38.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-38.yml. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-38.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-39.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-39.yml. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-39.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
