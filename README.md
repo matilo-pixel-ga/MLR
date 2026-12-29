@@ -1,6 +1,16 @@
-# Libro Rojo · iOS 2.0 · build 41
+# Libro Rojo · iOS 2.0 · build 42
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Build 42 · Diecinueve libros
+
+Desde cualquier portada usa + para abrir directamente el formulario. Desliza la hoja hacia abajo para minimizarla. Los borradores se conservan en memoria mientras la app está abierta. Toca la barra inferior para continuar. Cancelar descarta el borrador. En Gobierno militar, el selector del formulario nuevo cambia entre Mociones, Entradas, Comando y Cuarteles. Los cambios de sección conservan los valores provisionales hasta guardar o cancelar.
+
+Gestión y registros abre la lista del libro seleccionado y permite buscar y editar. En Gobierno militar se puede reordenar el Comando. Herramientas y copias conserva las funciones administrativas. En modo lectura un toque cambia la visibilidad de los controles. Desliza a la derecha para retroceder y a la izquierda para avanzar. Con un instrumento activo, los trazos siguen disponibles.
+
+Las seis nuevas colecciones usan el archivo de registros existente. Auguri permite autor y dedicatoria. Ya es hora acepta una foto sola, una página fotográfica seguida de texto o una imagen integrada. Biblia numera por líneas o párrafos desde el número elegido, o deja el texto libre. Folder de ocurrencias agrupa asientos cronológicos. Escuela Militar enumera lecciones en números romanos. Historial de celulares intercala fichas con modelo, marca, periodo, foto y descripción. El PDF adjunto se utilizó como referencia visual. No se precargan datos personales.
+
+Edición pública: Allison Script, Tomatoes, Edwardian y Notera se sustituyen por Caveat (OFL) bajo los mismos nombres de recurso. Las tipografías de uso personal, sus términos y el PDF de muestra no se distribuyen. Para probar la composición usa python3 Tests/preview42.py con Node, Python y PyMuPDF tras extraer ambos ZIP. La variable PHOTO admite una ruta JPEG para comprobar las páginas con imagen.
 
 ## Build 41 · Trece libros
 
@@ -14,7 +24,7 @@ Economía oculta los decimales finales innecesarios, el efectivo en cero y la nu
 
 Normas recupera el filete superior y los espacios. Marco común usa Tomatoes. El Periódico pasa a una columna en blanco y negro. Rituales va en negrita. Objetos sagrados mantiene el marco sin emblemas en las esquinas. En Gobiernos, el formulario guarda por separado el nombre y el cargo, conserva las firmas anteriores y compone la credencial en Edwardian. Datos importantes se lee de arriba abajo en cada columna. Economía usa Notera con cifras Caveat y resaltador translúcido. Las cotizaciones continúan en Línea temporal.
 
-Edición pública: Tomatoes, Edwardian y Notera son sustituidos por Caveat (OFL); los archivos personales y su PDF de muestra no se distribuyen. Las fuentes personales no forman parte de este paquete público. Para generar muestras con Node y PyMuPDF ejecuta python3 Tests/preview40.py en la raíz del proyecto después de extraer los dos paquetes.
+Las fuentes personales no forman parte de este paquete público. Para generar muestras con Node y PyMuPDF ejecuta python3 Tests/preview40.py en la raíz del proyecto después de extraer los dos paquetes.
 
 ## Build 39 · Lectura y edición
 
@@ -77,8 +87,8 @@ Después de compilar, verifica en modo avión las once portadas, cambios de orie
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-41.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-41.yml. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-41.zip de la raíz porque el flujo prioriza ese archivo.
+1. Sube Libro-Rojo-42.zip y Folio-Type-37.zip juntos a la raíz del repositorio, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-42.yml. El flujo extrae ambos archivos en el mismo directorio.
+2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-42.zip de la raíz porque el flujo prioriza ese archivo.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
