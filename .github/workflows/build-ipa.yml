@@ -5,7 +5,7 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'Libro-Rojo-49.zip'
+      - 'Libro-Rojo-50.zip'
       - 'Folio-Type-37.zip'
       - '.github/workflows/build-ipa.yml'
 
@@ -24,14 +24,14 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           printf '%s\n' \
-            'e495f1471e19eeea9509005e2294ec898e336d46fe1ccb0a87661c993526181c  Libro-Rojo-49.zip' \
+            '6e2d1209c658d503dbc8e70232a9fe0744e7f69fc47dd34546c9552733be85df  Libro-Rojo-50.zip' \
             'fb2cbbe71d2562e3a9bc843b3d39881bdb34fabd1630044190eafe052d9c69f5  Folio-Type-37.zip' | shasum -a 256 -c -
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
-          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-49.zip" "$project_root"
+          ditto -x -k "$GITHUB_WORKSPACE/Libro-Rojo-50.zip" "$project_root"
           ditto -x -k "$GITHUB_WORKSPACE/Folio-Type-37.zip" "$project_root"
           test -f "$project_root/LibroRojo.xcodeproj/project.pbxproj"
-          grep -q 'CURRENT_PROJECT_VERSION = 49;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
+          grep -q 'CURRENT_PROJECT_VERSION = 50;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
           printf 'LIBRO_PROJECT_ROOT=%s\n' "$project_root" >> "$GITHUB_ENV"
       - name: Validar modelos y migración
         run: |
@@ -65,6 +65,7 @@ jobs:
           test -f "$app/Folio/js/type/flow.js"
           test -f "$app/Folio/js/commands.js"
           test -f "$app/Folio/js/signatures.js"
+          for seal in Sellos Anulado Aprobado Borrador; do test -s "$app/Folio/assets/sellos/$seal.png"; cmp "$LIBRO_PROJECT_ROOT/LibroRojo/Folio/assets/sellos/$seal.png" "$app/Folio/assets/sellos/$seal.png"; done
           for font in allison tomatoes edwardian notera pen; do test -s "$app/Folio/assets/edition/$font.bin"; done
           for font in allison tomatoes edwardian notera; do cmp "$app/Folio/assets/edition/$font.bin" "$app/Folio/assets/edition/pen.bin"; done
           test -f "$app/Folio/vendor/pdfjs/pdf.worker.min.mjs"
