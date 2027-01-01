@@ -1,8 +1,17 @@
-> Compilación pública: incluye únicamente datos sintéticos para pruebas y fuentes de libre distribución. La edición privada conserva los registros y tipografías originales.
+# Libro Rojo · iOS 2.0 · build 48
 
-# Libro Rojo · iOS 2.0 · build 47
+**Compilación pública:** contiene exclusivamente datos sintéticos de prueba y fuentes de libre distribución. El PDF histórico es un documento de prueba de 25 páginas. La edición privada conserva registros, tipografías y el PDF original. Las tipografías generales se obtienen del paquete Folio-Type-37.zip.
+
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Build 48 · Rescriptos y biblioteca
+
+Al cargar una copia local, importada o sincronizada, MLR convierte las normas en rescriptos. Conserva sus identificadores, números, fechas, textos, subtipos y correspondencias. El cuaderno de Vetos queda oculto y sus registros se conservan en las copias. Las votaciones militares siguen funcionando.
+
+Avances, Pendientes y Wishlist tienen libros propios. Pulsa + para añadir y abre Gestión y registros para completar tareas o deslizar una compra hacia la izquierda y marcarla como comprada. El Registro histórico de periódicos abre el PDF original integrado en Folio. No necesita conexión y permanece separado del Periódico editable.
+
+Para probar en un iPhone, abre Folder de ocurrencias y cancela una entrada. Repite guardando texto. En ambos casos el formulario debe cerrarse sin mostrar su botón de borrador. Desliza una entrada hacia abajo y vuelve a abrirla desde el botón de borrador para comprobar que conserva el contenido.
 
 ## Build 47 · Gobierno militar
 
@@ -111,8 +120,8 @@ Después de compilar, verifica en modo avión las once portadas, cambios de orie
 
 ## Exportar una IPA sin firmar
 
-1. Sube Libro-Rojo-47.zip y Folio-Type-37.zip juntos a la raíz del repositorio privado, sin extraer. Reemplaza .github/workflows/build-ipa.yml con el contenido de build-ipa-47.yml. El flujo extrae ambos archivos en el mismo directorio.
-2. Para trabajar en Xcode, extrae ambos ZIP en el mismo directorio conservando las subcarpetas. Si prefieres subir las fuentes sueltas, retira Libro-Rojo-47.zip de la raíz porque el flujo prioriza ese archivo.
+1. El ZIP incluye fuentes, recursos personales y el PDF. Mantenlo en privado. Para compilar en Xcode extrae el contenido y abre LibroRojo.xcodeproj.
+2. En GitHub Actions puedes usar los archivos extraídos, incluida la carpeta .github, o colocar Libro-Rojo-48.zip en la raíz del repositorio privado y copiar workflow-para-github.txt a .github/workflows/build-ipa.yml. El flujo prioriza el archivo ZIP.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
