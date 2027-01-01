@@ -1,8 +1,12 @@
-# Libro Rojo · iOS 2.0 · build 50
+# Libro Rojo · iOS 2.0 · build 51
 
 **Edición pública:** no contiene publicaciones históricas, registros privados ni fuentes personales. Las pruebas usan datos ficticios; el IPA público no importa esos datos. El icono público de sellado es un diseño alternativo; la edición privada conserva los recursos originales.
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Build 51 · Vigente
+
+Sellos muestra cuatro opciones en dos filas. Vigente usa la imagen proporcionada, con inclinación aleatoria y borrado completo al tocarla con la goma.
 
 ## Build 50 · Sellos
 
